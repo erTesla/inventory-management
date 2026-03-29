@@ -1,41 +1,92 @@
 <template>
-  <div class="app">
-    <header class="top-nav">
-      <div class="nav-container">
-        <div class="logo">
-          <h1>{{ t('nav.companyName') }}</h1>
-          <span class="subtitle">{{ t('nav.subtitle') }}</span>
+  <div class="app" :class="{ 'sidebar-collapsed': isSidebarCollapsed }">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="1" y="1" width="8" height="8" rx="2" fill="#3b82f6"/>
+            <rect x="11" y="1" width="8" height="8" rx="2" fill="#60a5fa" opacity="0.6"/>
+            <rect x="1" y="11" width="8" height="8" rx="2" fill="#60a5fa" opacity="0.6"/>
+            <rect x="11" y="11" width="8" height="8" rx="2" fill="#3b82f6"/>
+          </svg>
         </div>
-        <nav class="nav-tabs">
-          <router-link to="/" :class="{ active: $route.path === '/' }">
-            {{ t('nav.overview') }}
-          </router-link>
-          <router-link to="/inventory" :class="{ active: $route.path === '/inventory' }">
-            {{ t('nav.inventory') }}
-          </router-link>
-          <router-link to="/orders" :class="{ active: $route.path === '/orders' }">
-            {{ t('nav.orders') }}
-          </router-link>
-          <router-link to="/spending" :class="{ active: $route.path === '/spending' }">
-            {{ t('nav.finance') }}
-          </router-link>
-          <router-link to="/demand" :class="{ active: $route.path === '/demand' }">
-            {{ t('nav.demandForecast') }}
-          </router-link>
-          <router-link to="/reports" :class="{ active: $route.path === '/reports' }">
-            Reports
-          </router-link>
-        </nav>
+        <div class="logo-text" v-show="!isSidebarCollapsed">
+          <span class="logo-name">{{ t('nav.companyName') }}</span>
+          <span class="logo-subtitle">{{ t('nav.subtitle') }}</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label" v-show="!isSidebarCollapsed">Menu</div>
+        <router-link to="/" class="nav-item" :class="{ active: $route.path === '/' }" :title="isSidebarCollapsed ? t('nav.overview') : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1.5" y="1.5" width="6" height="6" rx="1"/>
+            <rect x="10.5" y="1.5" width="6" height="6" rx="1"/>
+            <rect x="1.5" y="10.5" width="6" height="6" rx="1"/>
+            <rect x="10.5" y="10.5" width="6" height="6" rx="1"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">{{ t('nav.overview') }}</span>
+        </router-link>
+        <router-link to="/inventory" class="nav-item" :class="{ active: $route.path === '/inventory' }" :title="isSidebarCollapsed ? t('nav.inventory') : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.25 6L9 2.25L15.75 6V12L9 15.75L2.25 12V6Z"/>
+            <path d="M2.25 6L9 9.75L15.75 6"/>
+            <path d="M9 15.75V9.75"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">{{ t('nav.inventory') }}</span>
+        </router-link>
+        <router-link to="/orders" class="nav-item" :class="{ active: $route.path === '/orders' }" :title="isSidebarCollapsed ? t('nav.orders') : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2.25h12a.75.75 0 01.75.75v12a.75.75 0 01-.75.75H3a.75.75 0 01-.75-.75V3a.75.75 0 01.75-.75z"/>
+            <path d="M6 6.75h6M6 9.75h6M6 12.75h3"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">{{ t('nav.orders') }}</span>
+        </router-link>
+        <router-link to="/spending" class="nav-item" :class="{ active: $route.path === '/spending' }" :title="isSidebarCollapsed ? t('nav.finance') : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="9" r="7.5"/>
+            <path d="M9 4.5v9M11.25 6.75H7.875a1.125 1.125 0 000 2.25h2.25a1.125 1.125 0 010 2.25H6.75"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">{{ t('nav.finance') }}</span>
+        </router-link>
+        <router-link to="/demand" class="nav-item" :class="{ active: $route.path === '/demand' }" :title="isSidebarCollapsed ? t('nav.demandForecast') : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2.25 12.75 6.75 8.25 10.5 12 15.75 5.25"/>
+            <polyline points="11.25 5.25 15.75 5.25 15.75 9.75"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">{{ t('nav.demandForecast') }}</span>
+        </router-link>
+        <router-link to="/reports" class="nav-item" :class="{ active: $route.path === '/reports' }" :title="isSidebarCollapsed ? 'Reports' : ''">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.25" y="9" width="3" height="6.75" rx="0.5"/>
+            <rect x="7.5" y="5.25" width="3" height="10.5" rx="0.5"/>
+            <rect x="12.75" y="2.25" width="3" height="13.5" rx="0.5"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">Reports</span>
+        </router-link>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="collapse-toggle" @click="isSidebarCollapsed = !isSidebarCollapsed" :title="isSidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" :style="{ transform: isSidebarCollapsed ? 'rotate(180deg)' : '' }">
+            <polyline points="11.25 3.75 5.25 9 11.25 14.25"/>
+          </svg>
+          <span class="nav-label" v-show="!isSidebarCollapsed">Collapse</span>
+        </button>
+        <div class="sidebar-divider"></div>
         <LanguageSwitcher />
         <ProfileMenu
           @show-profile-details="showProfileDetails = true"
           @show-tasks="showTasks = true"
         />
       </div>
-    </header>
-    <FilterBar />
+    </aside>
+
     <main class="main-content">
-      <router-view />
+      <FilterBar />
+      <div class="content-area">
+        <router-view />
+      </div>
     </main>
 
     <ProfileDetailsModal
@@ -79,6 +130,7 @@ export default {
     const { t } = useI18n()
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
+    const isSidebarCollapsed = ref(false)
     const apiTasks = ref([])
 
     // Merge mock tasks from currentUser with API tasks
@@ -155,7 +207,8 @@ export default {
       tasks,
       addTask,
       deleteTask,
-      toggleTask
+      toggleTask,
+      isSidebarCollapsed
     }
   }
 }
@@ -178,100 +231,196 @@ body {
 
 .app {
   display: flex;
-  flex-direction: column;
   min-height: 100vh;
 }
 
-.top-nav {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  position: sticky;
+/* Sidebar */
+.sidebar {
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
   z-index: 100;
+  transition: width 0.2s ease;
+  overflow: hidden;
 }
 
-.nav-container {
-  max-width: 1600px;
-  margin: 0 auto;
+.sidebar-collapsed .sidebar {
+  width: 64px;
+}
+
+.sidebar-logo {
   display: flex;
   align-items: center;
-  padding: 0 2rem;
-  height: 70px;
-}
-
-.nav-container > .nav-tabs {
-  margin-left: auto;
-  margin-right: 1rem;
-}
-
-.nav-container > .language-switcher {
-  margin-right: 1rem;
-}
-
-.logo {
-  display: flex;
-  align-items: baseline;
   gap: 0.75rem;
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-.logo h1 {
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.025em;
-}
-
-.subtitle {
-  font-size: 0.813rem;
-  color: #64748b;
-  font-weight: 400;
-  padding-left: 0.75rem;
-  border-left: 1px solid #e2e8f0;
-}
-
-.nav-tabs {
+.logo-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   display: flex;
-  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
 }
 
-.nav-tabs a {
-  padding: 0.625rem 1.25rem;
-  color: #64748b;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.938rem;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-  position: relative;
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.nav-tabs a:hover {
-  color: #0f172a;
-  background: #f1f5f9;
+.logo-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
 }
 
-.nav-tabs a.active {
-  color: #2563eb;
-  background: #eff6ff;
+.logo-subtitle {
+  font-size: 0.6875rem;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
 }
 
-.nav-tabs a.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #2563eb;
-}
-
-.main-content {
+.sidebar-nav {
   flex: 1;
-  max-width: 1600px;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.35);
+  padding: 0.5rem 0.75rem 0.375rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  margin-bottom: 2px;
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background: rgba(59,130,246,0.12);
+  border-left-color: #3b82f6;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 0.5rem 0;
+}
+
+.collapse-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.collapse-toggle:hover {
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.06);
+}
+
+.collapse-toggle svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  background: #f8fafc;
+  transition: margin-left 0.2s ease;
+  max-width: none;
+  width: calc(100% - 240px);
+}
+
+.sidebar-collapsed .main-content {
+  margin-left: 64px;
+  width: calc(100% - 64px);
+}
+
+.content-area {
+  max-width: 1600px;
   margin: 0 auto;
   padding: 1.5rem 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sidebar { width: 64px; }
+  .sidebar .logo-text,
+  .sidebar .nav-label,
+  .sidebar .nav-section-label { display: none !important; }
+  .main-content { margin-left: 64px; width: calc(100% - 64px); }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+    z-index: 200;
+  }
+  .sidebar.sidebar-open { transform: translateX(0); }
+  .main-content { margin-left: 0; width: 100%; }
 }
 
 .page-header {
